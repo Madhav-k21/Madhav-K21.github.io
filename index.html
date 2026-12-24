@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Madhav.kverse — A personal journal</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--gold:#d8bd86;--cream:#f3eee4;--muted:#aab4c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.65 Georgia,serif}
+header{max-width:1080px;margin:auto;padding:24px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font:600 18px Arial,sans-serif;letter-spacing:.08em}
+.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:16px Georgia}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}button,input{font:14px Arial,sans-serif}button{cursor:pointer;background:transparent;color:var(--gold);border:1px solid #6f6249;padding:9px 13px;border-radius:24px}
+main{max-width:1080px;margin:auto;padding:42px 22px 80px}.hero{padding:68px 0 58px;max-width:760px}.eyebrow{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.08;font-weight:400;margin:18px 0;color:var(--cream)}.tagline{font-size:clamp(20px,3vw,27px);line-height:1.45;color:var(--gold);white-space:pre-line}
+.intro{color:var(--muted);max-width:570px;margin-top:22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 18px}.section-head h2{font-size:28px;font-weight:400;margin:0}
+.search{background:var(--panel);border:1px solid #29364a;color:var(--cream);border-radius:24px;padding:12px 16px;width:min(260px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:var(--panel);border:1px solid #26344a;border-radius:15px;padding:22px;min-height:190px}.tag{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}.card h3{font-size:22px;font-weight:400;margin:12px 0}.card p{color:var(--muted);font-size:14px}.read{margin-top:10px}
+footer{border-top:1px solid #26344a;color:var(--muted);padding:28px 22px;text-align:center;font:13px Arial,sans-serif}
+#reader{display:none;position:fixed;inset:0;background:#080e18f5;padding:24px;overflow:auto;z-index:4}#reader article{max-width:680px;margin:50px auto;background:var(--panel);padding:30px;border:1px solid #35435a;border-radius:16px}#reader h2{color:var(--gold);font-weight:400}
+body.reading{background:#f4efe5;color:#242424}body.reading header,body.reading main{max-width:760px}body.reading .card{background:#fff;color:#242424;border-color:#ddd}body.reading .card p,body.reading .intro{color:#555}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero{padding-top:44px}.section-head{align-items:flex-start;flex-direction:column}.search{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">MK</div><span>MADHAV.KVERSE</span></div>
+ <nav><button id="lang">हिन्दी</button><button id="reading">Reading mode</button></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow" id="eyebrow">A PERSONAL JOURNAL · A CREATIVE SPACE</div>
+  <h1 id="welcome">Welcome to<br>Madhav.kverse.</h1>
+  <div class="tagline">Faith is fake.<br>But we still choose to believe.</div>
+  <p class="intro" id="intro">A quiet corner for thoughts, stories, poetry, ideas and experiences. Explore words and perspectives across different worlds.</p>
+ </section>
+ <div class="section-head"><div><div class="eyebrow" id="featured">SELECTED NOTES</div><h2 id="latest">Featured stories</h2></div><input class="search" id="search" placeholder="Search articles…"></div>
+ <section class="grid" id="cards">
+  <article class="card"><div class="tag">Poetry & Shayari</div><h3>Words Between the Lines</h3><p>A small collection of thoughts that are sometimes easier to write than to say.</p><button class="read" data-title="Words Between the Lines" data-body="Some feelings arrive quietly. Poetry gives them a place to stay, even when ordinary words fall short.">Read story ↗</button></article>
+  <article class="card"><div class="tag">Lifestyle & Personal</div><h3>The Art of Beginning</h3><p>Every meaningful journey starts with one honest step and a little curiosity.</p><button class="read" data-title="The Art of Beginning" data-body="A beginning does not need to be perfect. It only needs to be real. Make room to learn, change direction and keep creating.">Read story ↗</button></article>
+  <article class="card"><div class="tag">Motivation & Inspiration</div><h3>Quiet Progress</h3><p>Not every achievement needs an audience. Some growth happens away from the spotlight.</p><button class="read" data-title="Quiet Progress" data-body="Progress can be quiet: a new skill, a better question, a promise kept to yourself. Give small efforts time to become something meaningful.">Read story ↗</button></article>
+  <article class="card"><div class="tag">Technology & AI</div><h3>Ideas Meet Technology</h3><p>Exploring how creative thinking and useful technology can work together.</p><button class="read" data-title="Ideas Meet Technology" data-body="Technology is most interesting when it helps people turn curiosity into something useful. The best tool is the one that supports a thoughtful idea.">Read story ↗</button></article>
+  <article class="card"><div class="tag">Travel & Experiences</div><h3>Somewhere New</h3><p>Places, moments and memories that make the world feel a little wider.</p><button class="read" data-title="Somewhere New" data-body="A new place can change the rhythm of an ordinary day. Notice the details, listen to stories and let the journey teach you.">Read story ↗</button></article>
+  <article class="card"><div class="tag">Stories & Entertainment</div><h3>A Story to Remember</h3><p>Little fictional worlds, everyday humour and unexpected perspectives.</p><button class="read" data-title="A Story to Remember" data-body="Every story begins with a spark: a strange question, an ordinary person or an unexpected turn. This space is here for those sparks.">Read story ↗</button></article>
+ </section>
+ <section style="margin-top:55px;max-width:650px"><div class="eyebrow" id="aboutlabel">ABOUT THIS SPACE</div><h2 style="font-weight:400;font-size:28px" id="abouttitle">A little space to think out loud.</h2><p class="intro" id="abouttext">Madhav.kverse is a personal creative space for reflections, original writing and discoveries. More stories will be added over time.</p></section>
+</main>
+<footer>© <span id="year"></span> Madhav.kverse · Made with intention.</footer>
+<div id="reader"><article><button id="close">Close ×</button><h2 id="rt"></h2><p id="rb"></p></article></div>
+<script>
+const $=s=>document.querySelector(s);let hindi=false;
+$('#year').textContent=new Date().getFullYear();
+$('#lang').onclick=()=>{hindi=!hindi;$('#lang').textContent=hindi?'English':'हिन्दी';$('#eyebrow').textContent=hindi?'एक व्यक्तिगत जर्नल · एक रचनात्मक जगह':'A PERSONAL JOURNAL · A CREATIVE SPACE';$('#welcome').innerHTML=hindi?'माधव.केवर्स में<br>आपका स्वागत है।':'Welcome to<br>Madhav.kverse.';$('#intro').textContent=hindi?'विचारों, कहानियों, शायरी और अनुभवों के लिए एक शांत जगह।':'A quiet corner for thoughts, stories, poetry, ideas and experiences.';$('#latest').textContent=hindi?'चुनी हुई कहानियाँ':'Featured stories';$('#search').placeholder=hindi?'लेख खोजें…':'Search articles…';$('#abouttitle').textContent=hindi?'सोच और अभिव्यक्ति की एक छोटी-सी जगह।':'A little space to think out loud.';$('#abouttext').textContent=hindi?'माधव.केवर्स निजी रचनात्मकता, मौलिक लेखन और नई खोजों की जगह है।':'Madhav.kverse is a personal creative space for reflections, original writing and discoveries.'};
+$('#reading').onclick=()=>document.body.classList.toggle('reading');
+$('#search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'':'none')});
+document.querySelectorAll('.read').forEach(b=>b.onclick=()=>{$('#rt').textContent=b.dataset.title;$('#rb').textContent=b.dataset.body;$('#reader').style.display='block'});
+$('#close').onclick=()=>$('#reader').style.display='none';
+</script>
+</body></html>
